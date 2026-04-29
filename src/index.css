@@ -1,0 +1,72 @@
+@import "tailwindcss";
+
+@theme {
+  --color-mauve: #9b7fc7;
+  --color-mauve-dim: rgba(155, 127, 199, 0.2);
+  --color-mauve-glow: rgba(155, 127, 199, 0.4);
+  --color-charcoal: #0a0a0a;
+  --color-off-white: #fcfcfc;
+
+  --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
+  --font-display: "Space Grotesk", sans-serif;
+  --font-mono: "JetBrains Mono", monospace;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    background-color: var(--color-charcoal);
+    color: var(--color-off-white);
+    overflow-x: hidden;
+    font-size: 16px;
+  }
+
+  body {
+    @apply font-sans;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    line-height: 1.65;
+  }
+
+  ::selection {
+    background: rgba(155, 127, 199, 0.25);
+    color: var(--color-off-white);
+  }
+
+  a {
+    text-decoration: none;
+    color: inherit;
+  }
+
+  button {
+    cursor: pointer;
+    border: none;
+    background: none;
+    font-family: inherit;
+  }
+
+  ::-webkit-scrollbar { width: 6px; }
+  ::-webkit-scrollbar-track { background: #0a0a0a; }
+  ::-webkit-scrollbar-thumb { background: #2a2a2a; border-radius: 10px; }
+  ::-webkit-scrollbar-thumb:hover { background: #9b7fc7; }
+}
+
+@layer utilities {
+  .bg-noise {
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.65' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)'/%3E%3C/svg%3E");
+    opacity: 0.03;
+    pointer-events: none;
+  }
+
+  .section-label {
+    @apply font-mono text-[11px] tracking-[5px] text-mauve uppercase mb-12;
+  }
+
+  .snap-section {
+    scroll-snap-align: start;
+  }
+}
+
+@keyframes blink {
+  50% { border-color: transparent; }
+}
